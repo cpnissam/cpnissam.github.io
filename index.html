@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissam CP – NetSuite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a consultant's profile, calm, exact and confident, read by hiring managers
+   IDEA a credentials portfolio: the certificates themselves, laid on the desk, with the process map an ERP consultant draws
+   PICTURE his six real certificates fanned on the hero; below, the order-to-cash / procure-to-pay map with his builds pinned
+   COLOUR deep slate #1f4252 from the certificates, white, pale sky #e8f1f5, gold #d9a441 as the one accent
+   TYPE Plus Jakarta Sans 800 for headings, Inter for text
+   LAYOUT sticky nav; hero band with text left and certificate fan right; stats strip; sections alternate white and sky; phone stacks title, fan, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a20);--sky:light-dark(#eaf2f6,#142630);--card:light-dark(#ffffff,#172b35);--ink:light-dark(#0e1b22,#e9f0f3);--soft:light-dark(#4b5d67,#a4b6bf);--line:light-dark(#cfdce3,#2a4250);--deep:light-dark(#1f4252,#0b151b);--gold:#d9a441;--goldink:light-dark(#9a6a12,#e8bc62)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;text-wrap:balance}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.sky{background:var(--sky)}
+.intro{color:var(--soft);margin-top:12px;max-width:60ch;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 96%,transparent);backdrop-filter:blur(6px);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav .me{font:800 17px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;opacity:.85}
+nav .links a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.btn{font:600 15px Inter,sans-serif;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1405}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--deep);color:#fff;padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.hero .role{font:700 clamp(18px,2vw,22px) "Plus Jakarta Sans",sans-serif;color:var(--gold);margin-top:14px}
+.hero .lede{margin-top:18px;font-size:17px;color:#d3e2e9;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fan{position:relative;height:clamp(260px,30vw,380px)}
+.fan button{position:absolute;left:50%;top:50%;width:min(78%,400px);aspect-ratio:1210/935;border:0;padding:0;background:#fff;border-radius:6px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);cursor:zoom-in;transform-origin:50% 120%;transition:transform .35s ease}
+.fan button img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.fan:hover button{transform:translate(-50%,-50%) rotate(calc(var(--r)*1.5)) translateY(var(--y))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:1px solid rgba(255,255,255,.16)}
+.stat{padding:22px 16px 26px 0}
+.stat b{display:block;font:800 clamp(28px,3.4vw,40px) "Plus Jakarta Sans",sans-serif;color:#fff;line-height:1}
+.stat span{font-size:14px;color:#b9cdd6}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;margin-bottom:28px}
+.key{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px}
+.lanes{display:grid;gap:16px}
+.lane{display:grid;grid-template-columns:130px repeat(4,minmax(0,1fr));gap:12px}
+.lname{font:700 16px "Plus Jakarta Sans",sans-serif;align-self:center}
+.lname small{display:block;font:400 13px Inter,sans-serif;color:var(--soft)}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.st::after{content:"";position:absolute;right:-13px;top:50%;width:12px;border-top:2px solid var(--line)}
+.st:last-child::after{width:32px;right:-33px}
+.st h3{font-size:15px}
+.pin{display:flex;gap:7px;font-size:13.5px;line-height:1.35;margin-top:8px}
+.pin::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:4px}
+.ledger{background:var(--deep);color:#fff;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.ledger h3{font-size:19px;margin-bottom:4px}
+.base{margin-top:18px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--card)}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.ex .ic{width:40px;height:40px;border-radius:10px;background:var(--sky);display:grid;place-items:center;margin-bottom:14px}
+.ex .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ex p{color:var(--soft);font-size:15px;margin-top:8px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cert button{border:0;padding:0;background:#fff;cursor:zoom-in;display:block;width:100%}
+.cert img{aspect-ratio:1210/935;width:100%;object-fit:cover}
+.cert .meta{padding:14px 16px 16px;border-top:1px solid var(--line);flex:1}
+.cert .meta span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
+.cert .lvl{font-size:13px;font-weight:600;color:var(--goldink)}
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;border:1.5px dashed var(--line);border-radius:12px;padding:16px 20px}
+.next p{color:var(--soft);font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:28px 56px}
+.split>div:first-child p{color:var(--soft);margin-top:12px}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.pj .area{font-size:13px;font-weight:600;color:var(--goldink);margin-bottom:6px}
+.pj p{color:var(--soft);font-size:15px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.step{border-top:2px solid var(--deep);padding-top:14px}
+.step b{font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--goldink)}
+.step h3{margin:6px 0}
+.step p{color:var(--soft);font-size:15px}
+.note{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px;font-size:15.5px}
+.tl{border-left:2px solid var(--line);padding-left:26px;display:grid;gap:30px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--deep)}
+.job:first-child::before{background:var(--gold);border-color:var(--gold)}
+.yr{font-size:14px;font-weight:600;color:var(--goldink)}
+.job .co{color:var(--soft);font-size:15px;margin-top:2px}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.job li{margin:4px 0}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.edu span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+footer p{color:#c6d7de;margin-top:12px}
+.ct{display:grid;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 8px 8px 16px}
+.row span{display:block;font-size:13px;color:#b9cdd6}
+.row b{font-weight:600;overflow-wrap:anywhere}
+.row .btn{min-height:40px;font-size:14px}
+.small{font-size:13px;color:#9fb6c1;margin-top:28px;grid-column:1/-1}
+.lb{position:fixed;inset:0;z-index:10;background:rgba(5,12,16,.86);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
+.lb.on{display:flex}
+.lb img{max-height:82vh;width:auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .cap{color:#fff;font-size:15px;text-align:center}
+.lb .bar{display:flex;gap:10px;color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:11}
+.toast.show{opacity:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:28px;padding-bottom:4px;scrollbar-width:thin}
+.tabs button{flex:none;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.show{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.win{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f4f6f8;box-shadow:0 24px 50px -30px rgba(10,30,40,.45);color:#1b2730;font-size:13px;line-height:1.4}
+.wbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#dfe5ea}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#b9c3cb}
+.wbar span{margin-left:10px;flex:1;background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;color:#5b6a75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbody{padding:16px;max-height:560px;overflow:auto}
+.wbody h4{margin:0 0 2px;font:700 17px "Plus Jakarta Sans",sans-serif;color:#13303d}
+.wbody .sub{color:#5b6a75;font-size:12.5px;margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fl label{display:block;font-size:12px;font-weight:600;color:#3b4a55;margin-bottom:3px}
+.fl label em{color:#c0392b;font-style:normal}
+.fl div{background:#fff;border:1px solid #c7d1d8;border-radius:6px;padding:7px 9px;min-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl.w{grid-column:1/-1}
+.fsec{grid-column:1/-1;font-weight:700;color:#13303d;border-bottom:1px solid #d5dde3;padding:8px 0 4px;margin-top:4px}
+.file{display:flex;align-items:center;gap:8px}
+.file b{background:#e7f2ec;color:#1f7a4d;border-radius:4px;padding:1px 6px;font-size:11px}
+.wbtn{display:inline-block;background:#1f4252;color:#fff;border-radius:6px;padding:8px 14px;font-weight:600;margin-top:12px}
+.wbtn.g{background:#1f7a4d}.wbtn.r{background:#b8382c}
+.mt{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d5dde3}
+.mt th{background:#eef2f5;text-align:left;font-weight:600;color:#3b4a55;padding:7px 8px;border-bottom:1px solid #d5dde3;white-space:nowrap}
+.mt td{padding:7px 8px;border-bottom:1px solid #edf1f4;vertical-align:top}
+.mt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mt .tot td{font-weight:700;background:#f6f8fa}
+.mt .grp td{background:#e8eff3;font-weight:700;color:#13303d}
+.chg{background:#fff4d6}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pill.ok{background:#e1f3e8;color:#1f7a4d}.pill.wn{background:#fff1d6;color:#9a6a12}.pill.pd{background:#e6eef8;color:#2a5a8a}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpis div{background:#fff;border:1px solid #d5dde3;border-radius:8px;padding:8px 10px}
+.kpis span{display:block;font-size:11.5px;color:#5b6a75}
+.kpis b{font:700 16px "Plus Jakarta Sans",sans-serif;color:#13303d;white-space:nowrap}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ctrl span{background:#fff;border:1px solid #c7d1d8;border-radius:6px;padding:5px 10px;font-size:12.5px}
+.ctrl span.on{background:#1f4252;color:#fff;border-color:#1f4252}
+.chk{margin-top:12px;display:grid;gap:6px}
+.chk div{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #d5dde3;border-radius:6px;padding:7px 9px}
+.samp{font-size:13px;color:var(--soft);margin-top:10px}
+.story h3{font-size:22px}
+.story>p{color:var(--soft);margin-top:8px}
+.flowv{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.flowv li{position:relative;padding:0 0 16px 40px}
+.flowv li::before{content:"";position:absolute;left:13px;top:28px;bottom:0;border-left:2px dashed var(--line)}
+.flowv li:last-child::before{display:none}
+.flowv .nm{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font:700 13px Inter,sans-serif;display:grid;place-items:center}
+.flowv b{display:block;font-size:15.5px}
+.flowv span{color:var(--soft);font-size:14.5px}
+.flowv .who{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;background:var(--sky);color:var(--goldink)}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wbody{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fan button,.toast{transition:none}}
+@media(max-width:1000px){.flow{grid-template-columns:minmax(0,1fr)}.st:last-child::after{display:none}.exp,.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.hgrid,.split,footer .wrap{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:repeat(2,minmax(0,1fr))}.lname{grid-column:1/-1}.st::after{display:none}.base{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.edu{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .wrap{justify-content:space-between}}
+@media(max-width:600px){.exp,.certs,.proj,.steps{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+ <div class="wrap">
+  <a class="me" href="#top">Nissam CP</a>
+  <div class="links">
+   <a href="#map">What I run</a><a href="#expertise">Expertise</a><a href="#certifications">Certifications</a><a href="#projects">Projects</a><a href="#work">See the work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn gold" href="Nissam_CP_CV.pdf" target="_blank" rel="noopener">Full CV</a>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div class="hgrid">
+   <div>
+    <h1>Nissam CP</h1>
+    <p class="role">NetSuite Administrator &amp; Functional Consultant</p>
+    <p class="lede">Six-times Oracle NetSuite certified, with 12+ years in ERP across the UAE. I run a live multi-subsidiary NetSuite account end to end: setup, accounting, reporting, controls and automation. I understand how every transaction moves the ledger, and I turn business problems into working solutions.</p>
+    <div class="cta">
+     <a class="btn gold" href="#contact">Get in touch</a>
+     <a class="btn" href="https://www.linkedin.com/in/nissamcp">LinkedIn</a>
+     <a class="btn" href="#certifications">View certificates</a>
+    </div>
+   </div>
+   <div class="fan" id="fan" aria-label="Certificates"></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>12+ yrs</b><span>ERP implementation &amp; support</span></div>
+   <div class="stat"><b>6</b><span>Oracle NetSuite certifications</span></div>
+   <div class="stat"><b>2024</b><span>Running live NetSuite since</span></div>
+   <div class="stat"><b>Dubai</b><span>Based in the UAE, driving licence</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band sky" id="map">
+ <div class="wrap">
+  <div class="maphead">
+   <div><h2>Where my work sits in the business</h2><p class="intro">The core NetSuite processes I run every day, with the tools I have built or set up on each step.</p></div>
+   <div class="key"><span class="dot"></span>Built or set up by me</div>
+  </div>
+  <div class="flow">
+   <div class="lanes" id="lanes"></div>
+   <div class="ledger">
+    <h3>General ledger &amp; reports</h3>
+    <div class="pin">VAT return workings with checks</div>
+    <div class="pin">Settlement journals posted with AI</div>
+    <div class="pin">Bank reconciliation and month-end clean-up</div>
+    <div class="pin">Management dashboards and saved searches</div>
+   </div>
+  </div>
+  <div class="base"><div class="lname">Foundation<small>under every step</small></div><div class="tags" id="base"></div></div>
+ </div>
+</section>
+
+<section class="band" id="expertise">
+ <div class="wrap">
+  <h2>What I bring to your team</h2>
+  <p class="intro">Functional depth in finance and operations, with the admin and technical skills to configure, report and automate.</p>
+  <div class="exp" id="exp"></div>
+ </div>
+</section>
+
+<section class="band sky" id="certifications">
+ <div class="wrap">
+  <h2>Oracle NetSuite certifications</h2>
+  <p class="intro">Six official certifications, issued to Nissam Chayamparambil. Click any certificate to view it full size; each can be verified with Oracle NetSuite using its certification number.</p>
+  <div class="certs" id="certs"></div>
+  <div class="next"><div><h3>Oracle NetSuite ERP Consultant</h3><p>Preparing now, exam scheduled for December 2026.</p></div><span class="tag">In progress</span></div>
+ </div>
+</section>
+
+<section class="band" id="projects">
+ <div class="wrap split">
+  <div><h2>Projects I have delivered</h2><p>Real work in a live account, from requirement to go-live and ongoing support.</p></div>
+  <div class="proj" id="proj"></div>
+ </div>
+</section>
+
+<section class="band sky" id="work">
+ <div class="wrap">
+  <h2>See the work</h2>
+  <p class="intro">The screens I built in NetSuite and how each process runs, step by step. Pick a tool to see its screen and its flow.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="show">
+   <div><div class="win"><div class="wbar"><i></i><i></i><i></i><span id="wurl"></span></div><div class="wbody" id="wbody"></div></div>
+   <p class="samp">Screens redrawn with sample names and figures to protect company data; layout and features match the live tools.</p></div>
+   <div class="story" id="story"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="approach">
+ <div class="wrap">
+  <h2>How I work</h2>
+  <div class="steps" id="steps"></div>
+  <div class="note"><b>On scripting</b><span>I build SuiteScript, Suitelets and SuiteQL with AI-assisted development (Claude). I design the logic and the use case, review and test the result, deploy it, and maintain it in production. I am open about this because it lets me deliver working, well-tested tools quickly.</span></div>
+ </div>
+</section>
+
+<section class="band sky" id="experience">
+ <div class="wrap split">
+  <div><h2>Experience</h2><p>From ERP support and implementation to owning a NetSuite account end to end.</p></div>
+  <div class="tl" id="jobs"></div>
+ </div>
+</section>
+
+<section class="band" id="education">
+ <div class="wrap split">
+  <div><h2>Education &amp; languages</h2></div>
+  <div class="edu">
+   <div><b>MCA, Master of Computer Applications</b><span>Bharathiar University · 2012</span></div>
+   <div><b>B.Sc Electronics</b><span>University of Calicut · 2009</span></div>
+   <div><b>Languages</b><span>English, Malayalam, Hindi, Tamil</span></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's talk about your NetSuite</h2>
+   <p>Open to NetSuite Administrator, Functional Consultant and ERP roles in the UAE. Happy to walk you through any of the work on this page.</p>
+  </div>
+  <div class="ct">
+   <div class="row"><div><span>Email</span><b>cpnissam@gmail.com</b></div><button class="btn" data-copy="cpnissam@gmail.com">Copy</button></div>
+   <div class="row"><div><span>Phone / WhatsApp</span><b>+971 52 787 0224</b></div><a class="btn" href="https://wa.me/971527870224">WhatsApp</a></div>
+   <div class="row"><div><span>LinkedIn</span><b>linkedin.com/in/nissamcp</b></div><a class="btn" href="https://www.linkedin.com/in/nissamcp">Open</a></div>
+   <div class="row"><div><span>Full CV</span><b>Download as PDF</b></div><a class="btn gold" href="Nissam_CP_CV.pdf" target="_blank" rel="noopener">Open CV</a></div>
+  </div>
+ </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate">
+ <img id="lbimg" alt="">
+ <div class="cap" id="lbcap"></div>
+ <div class="bar"><button class="btn" id="lbprev">Previous</button><button class="btn gold" id="lbclose">Close</button><button class="btn" id="lbnext">Next</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const certs=[
+ ["admin","NetSuite Certified Administrator Professional","Professional","May 2026","322137174N16291GC10"],
+ ["fin","Oracle NetSuite Certified Financial Associate","Associate","December 2025","322137174N16290GC10"],
+ ["ar","Oracle NetSuite Certified Accounts Receivable Specialist","Specialist","December 2025","322137174N16299GC10"],
+ ["ai","Oracle NetSuite Certified AI Foundations Associate","Associate","December 2025","322137174N16765GC10"],
+ ["bi","Oracle NetSuite Certified BI and Reporting Associate","Associate","December 2025","322137174N16724GC10"],
+ ["sf","Oracle NetSuite Certified SuiteFoundation Specialist","Specialist","August 2025","322137174N16300GC10"]
+];
+const lanes=[
+ ["Order to cash","sales and e-commerce",[["Customer",["E-invoicing data form and approval"]],["Sales order",["Below-cost price alert","Location-restricted sales roles"]],["Fulfilment",["Consignment stock tracking"]],["Invoice & receipt",["Card, Stripe, Tabby and Tamara settlements"]]]],
+ ["Procure to pay","purchasing and logistics",[["Vendor",["Supplier price list checks"]],["Purchase order",["Shipment tracker"]],["Item receipt",["Landed cost links"]],["Bill & payment",["Weekly payables list"]]]]
+];
+const base=["Roles & permissions","Custom fields & forms","Advanced PDF templates","Item master standards","CSV imports","Data migration from Odoo","Intercompany","Multi-currency","Website stock sync"];
+const ic={
+ admin:'<path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
+ fin:'<path d="M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8"/>',
+ rep:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-3 2 2 3-4"/>',
+ data:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+ ppl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/>'
+};
+const exp=[
+ ["admin","NetSuite administration","Roles and permissions, subsidiary and location restrictions, custom records, fields and forms, Advanced PDF/HTML templates, centres, dashboards and user support."],
+ ["fin","Finance in NetSuite","O2C and P2P, AR/AP, bank reconciliation, landed cost, UAE VAT, customer advances, intercompany and month-end clean-up. I post entries and train the accounts team."],
+ ["rep","Reporting & analytics","Saved searches with formulas, summaries and highlighting, scheduled email alerts, and dashboards for management and operations."],
+ ["data","Data & migration","Data migration, CSV imports, Excel clean-up and master-data standards for items, customers and vendors."],
+ ["code","Workflows & scripting","SuiteFlow, SuiteScript 2.x (Suitelets, User Event, Scheduled) and SuiteQL, built with AI assistance and tested in production."],
+ ["ppl","Business & people","Requirement gathering, process design, user training, SOPs and build guides that others can follow."]
+];
+const proj=[
+ ["Migration","Odoo to NetSuite","Moved about two years of data: opening balances, customers, vendors, items, open AR/AP and transactions. Cleaned it in Excel, imported by CSV and reconciled after go-live."],
+ ["Compliance","UAE e-invoicing customer module","A no-login online form where customers submit TRN, trade licence and address with documents, an approve/reject page that updates the customer record, and one-click request emails."],
+ ["Automation","AI-posted daily journals","Claude skills that read card machine, Stripe, Tabby, Tamara and fuel statements, match them to receipts and post settlement journals with the source file attached, flagging anything that does not match."],
+ ["Controls","Alerts and restricted roles","Alert for sales priced below cost, location-restricted sales roles, a view-only accounts role, locked invoiced orders and consignment stock tracking."],
+ ["Reporting","VAT and payables tools","Read-only NetSuite pages that build the VAT return workings with built-in checks, and a weekly payment list by category and supplier."],
+ ["Sales & planning","Price lists, customer value, HR plan","Dealer price list generator, customer lifetime value script for segmentation, a shipment tracker, and a designed HR module for visas, documents and offer letters."]
+];
+const steps=[
+ ["Understand the business","Sit with each team, follow the documents and the money, and find where the process breaks."],
+ ["Design the process","Agree the flow, the controls and the reports before touching the setup."],
+ ["Build and test","Configure, script and import safely, then test with real cases before go-live."],
+ ["Train and support","Write the SOP, train the users and keep the data clean after go-live."]
+];
+const jobs=[
+ ["2022 – present","NetSuite Administrator (Accounts & Admin)","Dubai Audio Center LLC, Dubai · high-end audio retail and distribution",["Main point of contact for NetSuite across sales, logistics and accounts, running the account since 2024","Rebuilt the setup after the original implementation, defining requirements and working with a freelance developer","Introduced controls, ongoing data clean-up and management reporting","Coordinate integrations: website stock sync, WooCommerce orders, CRM and UAE e-invoicing onboarding"]],
+ ["2016 – 2022","Software Consultant","Reliable Information Technology Services, Dubai",["ERP implementation, requirement gathering, demos, and user and accounts training for trading, contracting, logistics, payroll and POS"]],
+ ["2014 – 2016","Software Support","Bookkeepers Middle East LLC, Dubai",["Pre-sales, implementation and support for accounting and logistics software"]],
+ ["2012 – 2013","Software Testing & Support","Elioenai Technologies / Shersoft Software, Kerala",[]]
+];
+const $=id=>document.getElementById(id);
+const src=k=>"certs/"+k+".jpg";
+const fanOrder=[5,4,3,2,1,0];
+$("fan").innerHTML=fanOrder.map((i,n)=>{const r=(n-2.5)*5,y=-(Math.abs(n-2.5)*6);return `<button style="--r:${r}deg;--y:${y}px;transform:translate(-50%,-50%) rotate(${r}deg) translateY(${y}px)" data-i="${i}" aria-label="View ${certs[i][1]}"><img src="${src(certs[i][0])}" alt="${certs[i][1]} certificate"></button>`}).join("");
+$("lanes").innerHTML=lanes.map(l=>`<div class="lane"><div class="lname">${l[0]}<small>${l[1]}</small></div>${l[2].map(s=>`<div class="st"><h3>${s[0]}</h3>${s[1].map(p=>`<div class="pin">${p}</div>`).join("")}</div>`).join("")}</div>`).join("");
+$("base").innerHTML=base.map(b=>`<span class="tag">${b}</span>`).join("");
+$("exp").innerHTML=exp.map(e=>`<div class="ex"><div class="ic"><svg viewBox="0 0 24 24">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join("");
+$("certs").innerHTML=certs.map((c,i)=>`<div class="cert"><button data-i="${i}" aria-label="View ${c[1]}"><img src="${src(c[0])}" alt="${c[1]} certificate" loading="lazy"></button><div class="meta"><div class="lvl">${c[2]} · ${c[3]}</div><h3>${c[1]}</h3><span>Certification no. ${c[4]}</span></div></div>`).join("");
+$("proj").innerHTML=proj.map(p=>`<div class="pj"><div class="area">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("");
+$("steps").innerHTML=steps.map((s,i)=>`<div class="step"><b>Step ${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("jobs").innerHTML=jobs.map(j=>`<div class="job"><div class="yr">${j[0]}</div><h3>${j[1]}</h3><div class="co">${j[2]}</div>${j[3].length?`<ul>${j[3].map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`).join("");
+const f=(l,v,o)=>`<div class="fl${o&&o.w?" w":""}"><label>${l}${o&&o.req?" <em>*</em>":""}</label><div>${v}</div></div>`;
+const sec=t=>`<div class="fsec">${t}</div>`;
+const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const vatRows=[["1b","Standard rated supplies in Dubai",4820000,241000],["2","Tax refunds provided to tourists (deducted)",-52400,-2620],["3","Supplies subject to the reverse charge",64000,3200],["4","Zero rated supplies",96500,null],["5","Exempt supplies",0,null],["6","Goods imported into the UAE",0,0],["7","Adjustments to goods imported",0,0]];
+const vatIn=[["9","Standard rated expenses",612000,30600],["10","Supplies subject to the reverse charge",64000,3200]];
+const tot=(r,k)=>r.reduce((a,x)=>a+(x[k]||0),0);
+const vr=r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${fmt(r[2])}</td><td class="n">${r[3]===null?"":fmt(r[3])}</td></tr>`;
+const outV=tot(vatRows,3),inV=tot(vatIn,3);
+const work=[
+ {id:"einv",tab:"E-invoicing form",url:"…/scriptlet.nl?deploy=1&code=8f3a…  (no login)",
+  screen:`<h4>Customer details for UAE e-invoicing</h4><div class="sub">Sample Trading LLC · Ref C04512 · link valid for 15 days</div><div class="fgrid">${sec("Company details")}${f("Legal name (as per trade licence)","Al Noor Trading LLC",{req:1,w:1})}${f("Registration type","UAE mainland",{req:1})}${f("Emirate","Dubai",{req:1})}${f("Trade licence number","1048823",{req:1})}${f("Licence expiry","14/03/2027",{req:1})}${f("TRN (15 digits)","100 4567 8911 2345",{req:1})}${f("Corporate tax number","1004567891",{})}${sec("Address &amp; contact")}${f("Address","Office 1204, Al Quoz Business Centre",{req:1,w:1})}${f("City","Dubai",{req:1})}${f("Mobile (with country code)","+971 50 123 4567",{req:1})}${sec("E-invoicing")}${f("Linked with an ASP?","Yes",{req:1})}${f("Peppol ID","0235:1004567891",{})}${sec("Documents")}${f("Trade licence",`<span class="file">trade_licence.pdf <b>Uploaded</b></span>`,{req:1})}${f("VAT certificate",`<span class="file">vat_certificate.pdf <b>Uploaded</b></span>`,{req:1})}</div><span class="wbtn">Submit details</span>`,
+  title:"UAE e-invoicing customer data module",
+  text:"Collects verified tax details from every B2B customer before e-invoicing goes live, without giving customers a NetSuite login and without retyping anything.",
+  flow:[["Sales or accounts click a button on the customer","NetSuite","Creates a secure 15-day link and the request email."],["Customer opens the link and fills the form","Customer","Fields change for UAE or foreign companies; documents are uploaded."],["A submission record is created for review","NetSuite","Status Pending review, files stored in a documents folder."],["Accounts approve or reject","Accounts","Approve copies the details to the customer and attaches the documents."],["Tracker saved search follows up","NetSuite","Highlights customers who have not replied after 7 days."]]},
+ {id:"review",tab:"Approve / reject",url:"…/scriptlet.nl?script=721&submission=1042",
+  screen:`<h4>Review e-invoicing submission #1042</h4><div class="sub">Al Noor Trading LLC · submitted 26/11/2026 10:42 · <span class="pill pd">Pending review</span></div><table class="mt"><thead><tr><th>Field</th><th>On customer now</th><th>Submitted</th></tr></thead><tbody><tr><td>Legal name</td><td>Al Noor Trading</td><td class="chg">Al Noor Trading LLC</td></tr><tr><td>TRN</td><td></td><td class="chg">100456789112345</td></tr><tr><td>Trade licence no.</td><td>1048823</td><td>1048823</td></tr><tr><td>Licence expiry</td><td>14/03/2026</td><td class="chg">14/03/2027</td></tr><tr><td>Emirate / City</td><td>Dubai / Dubai</td><td>Dubai / Dubai</td></tr><tr><td>Peppol ID</td><td></td><td class="chg">0235:1004567891</td></tr><tr><td>Documents</td><td></td><td class="chg">2 files</td></tr></tbody></table><div class="chk"><div>☐ Overwrite VAT registration number if already filled</div></div><span class="wbtn g">Approve</span> <span class="wbtn r">Reject</span>`,
+  title:"Review page with change highlighting",
+  text:"The reviewer sees exactly what will change on the customer record before approving, so nothing is overwritten by mistake.",
+  flow:[["Open the pending submission","Accounts","Approve and Reject buttons show only while it is pending."],["Compare current and submitted values","NetSuite","Changed fields are highlighted."],["Approve","Accounts","Updates the e-invoicing fields and billing address, attaches licence and VAT certificate, marks Verified with date and user."],["Or reject with a reason","Accounts","A customer who was already verified keeps that status."]]},
+ {id:"vat",tab:"VAT return summary",url:"…/scriptlet.nl?script=733  ·  read-only report",
+  screen:`<h4>VAT 201 – Working summary</h4><div class="sub">Q3 of tax year Feb 2026 – Jan 2027 · click any box to see its transactions</div><div class="ctrl"><span>Tax year 2026</span><span>Q1</span><span>Q2</span><span class="on">Q3</span><span>Q4</span></div><table class="mt"><thead><tr><th>Box</th><th>Description</th><th class="n">Amount AED</th><th class="n">VAT AED</th></tr></thead><tbody><tr class="grp"><td colspan="4">VAT on sales and all other outputs</td></tr>${vatRows.map(vr).join("")}<tr class="tot"><td>8</td><td>Totals</td><td class="n">${fmt(tot(vatRows,2))}</td><td class="n">${fmt(outV)}</td></tr><tr class="grp"><td colspan="4">VAT on expenses and all other inputs</td></tr>${vatIn.map(vr).join("")}<tr class="tot"><td>11</td><td>Totals</td><td class="n">${fmt(tot(vatIn,2))}</td><td class="n">${fmt(inV)}</td></tr><tr class="tot"><td>14</td><td>Payable tax for the period</td><td></td><td class="n">${fmt(outV-inV)}</td></tr></tbody></table><div class="chk"><div><span class="pill ok">OK</span>Output VAT ledger agrees with Box 1b</div><div><span class="pill ok">OK</span>Input VAT ledger agrees with Box 9</div><div><span class="pill ok">OK</span>No documents with more than one VAT code</div><div><span class="pill wn">Review</span>2 supplier bills may need reverse charge</div></div>`,
+  title:"VAT return working summary",
+  text:"Builds the VAT 201 boxes straight from NetSuite for any quarter, with built-in checks, so the accountant files from verified numbers instead of spreadsheets.",
+  flow:[["Choose the tax year and quarter","Accounts","Dates fill in from the company's VAT stagger."],["SuiteQL reads every taxed line","NetSuite","Sales, bills, credits and VAT journals, grouped by tax code into the 201 boxes."],["Checks run automatically","NetSuite","Ledger reconciliation, mixed or unusual VAT codes, possible reverse-charge bills, out-of-scope sales."],["Drill into any box","Accounts","Click a box to list the transactions behind it."],["File on the FTA portal","Accounts","Read-only: nothing in NetSuite is changed."]]},
+ {id:"pay",tab:"Weekly payables",url:"…/scriptlet.nl?script=732  ·  read-only report",
+  screen:`<h4>Weekly payment list</h4><div class="sub">Open bills and advance-payment purchase orders · grouped by category and supplier</div><div class="kpis"><div><span>Total to pay</span><b>AED 1,284,350</b></div><div><span>Overdue</span><b>AED 412,900</b></div><div><span>Advance POs</span><b>AED 268,000</b></div><div><span>Suppliers</span><b>27</b></div></div><div class="ctrl"><span class="on">All categories</span><span>Overdue only</span><span>Expand all</span><span>Export CSV</span><span>Print</span></div><table class="mt"><thead><tr><th>Document</th><th>Due</th><th class="n">AED</th><th>Status</th></tr></thead><tbody><tr class="grp"><td colspan="4">Overseas suppliers</td></tr><tr><td>Northfield Audio GmbH · Bill VB-2291</td><td>02/12/2026</td><td class="n">186,420.00</td><td><span class="pill wn">Due this week</span></td></tr><tr><td>Bluewave Acoustics Ltd · PO-4471</td><td>Advance</td><td class="n">94,500.00</td><td><span class="pill pd">Advance PO</span></td></tr><tr class="grp"><td colspan="4">Local suppliers</td></tr><tr><td>Gulf Freight Services · Bill VB-2302</td><td>18/11/2026</td><td class="n">12,830.50</td><td><span class="pill wn">Overdue</span></td></tr><tr><td>City Office Supplies · Bill VB-2310</td><td>10/12/2026</td><td class="n">3,415.00</td><td><span class="pill ok">Not yet due</span></td></tr></tbody></table>`,
+  title:"Weekly payables list",
+  text:"One page for the weekly payment run: everything owed, including suppliers paid in advance against purchase orders, grouped so management can approve quickly.",
+  flow:[["Read open bills","NetSuite","Unpaid amount converted to AED at each bill's rate."],["Add advance-payment POs","NetSuite","Only POs for advance-terms suppliers that have no prepayment yet."],["Group by category and supplier","NetSuite","With totals, overdue flags and filters."],["Management approves the run","Management","Print or export to CSV; read-only, no data is changed."]]},
+ {id:"ai",tab:"AI daily journals",url:"Claude · daily journals run report",
+  screen:`<h4>Daily journals – run report</h4><div class="sub">Sample run · all sources checked against NetSuite receipts</div><table class="mt"><thead><tr><th>Source</th><th class="n">Receipts matched</th><th>Journal</th><th>Result</th></tr></thead><tbody><tr><td>Card machine – Showroom 1</td><td class="n">38 / 38</td><td>JV-10421</td><td><span class="pill ok">Posted</span></td></tr><tr><td>Card machine – Showroom 2</td><td class="n">21 / 21</td><td>JV-10422</td><td><span class="pill ok">Posted</span></td></tr><tr><td>Stripe payout</td><td class="n">14 / 15</td><td>JV-10423</td><td><span class="pill wn">1 to check</span></td></tr><tr><td>Tabby settlement</td><td class="n">9 / 9</td><td>JV-10424</td><td><span class="pill ok">Posted</span></td></tr><tr><td>Tamara settlement</td><td class="n">4 / 4</td><td>JV-10425</td><td><span class="pill ok">Posted</span></td></tr><tr><td>Fuel card</td><td class="n">6 fills</td><td>JV-10426</td><td><span class="pill ok">Posted</span></td></tr></tbody></table><div class="chk"><div><span class="pill ok">Check</span>Card clearing accounts at zero on the trial balance</div><div><span class="pill ok">Check</span>Source statement attached to every journal</div></div>`,
+  title:"AI-posted settlement journals",
+  text:"Routine daily postings that used to take hours of manual matching now run in one pass, with every journal traceable to its source file.",
+  flow:[["Statements arrive","Bank, gateways","Card machine, Stripe, Tabby, Tamara and fuel statements."],["Claude reads and matches","Claude","Each settlement is matched to the customer receipts in NetSuite."],["Journal posted with source attached","NetSuite","Gross, fee and net to the right accounts; marked as created by Claude."],["Mismatches flagged, not posted","Claude","Anything that does not match is listed for a person to check."],["Quick trial balance check","Accounts","Clearing accounts at zero confirm everything is posted."]]}
+];
+const tabs=$("tabs");
+tabs.innerHTML=work.map((w,i)=>`<button role="tab" id="tab-${w.id}" aria-selected="${i?"false":"true"}" data-w="${i}">${w.tab}</button>`).join("");
+const pick=i=>{const w=work[i];tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j===i?"true":"false"));$("wurl").textContent=w.url;$("wbody").innerHTML=w.screen;$("wbody").scrollTop=0;$("story").innerHTML=`<h3>${w.title}</h3><p>${w.text}</p><ol class="flowv">${w.flow.map((s,k)=>`<li><span class="nm">${k+1}</span><b>${s[0]}<span class="who">${s[1]}</span></b><span>${s[2]}</span></li>`).join("")}</ol>`};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(b)pick(+b.dataset.w)});
+tabs.addEventListener("keydown",e=>{const c=work.findIndex((w,j)=>tabs.children[j].getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"){pick((c+1)%work.length);tabs.children[(c+1)%work.length].focus()}if(e.key==="ArrowLeft"){const n=(c-1+work.length)%work.length;pick(n);tabs.children[n].focus()}});
+pick(0);
+const lb=$("lb");let cur=0;
+const show=i=>{cur=(i+certs.length)%certs.length;const c=certs[cur];$("lbimg").src=src(c[0]);$("lbimg").alt=c[1];$("lbcap").textContent=c[1]+" · "+c[3]+" · No. "+c[4];lb.classList.add("on");$("lbclose").focus()};
+document.querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.i)));
+$("lbclose").addEventListener("click",()=>lb.classList.remove("on"));
+$("lbprev").addEventListener("click",()=>show(cur-1));
+$("lbnext").addEventListener("click",()=>show(cur+1));
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+const t=$("toast");let tm;
+const say=m=>{t.textContent=m;t.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("show"),1800)};
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>say("Copied "+b.dataset.copy)).catch(()=>say("Select the text to copy it"))}));
+}
+</script>
+</body>
+</html>
