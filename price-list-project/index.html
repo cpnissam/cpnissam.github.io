@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Price List – NetSuite Suitelet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, senior case study – same look as cpnissam.github.io
+   IDEA: one project page of the main portfolio
+   PICTURE: the real screen recording of the tool, large, in the deep hero
+   COLOUR and TYPE: deep teal hero, white and sky panels, gold accent; Plus Jakarta Sans + Inter
+   LAYOUT: hero with video, then panels on one grid, light footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a20);--card:light-dark(#ffffff,#172b35);--ink:light-dark(#0e1b22,#e9f0f3);--mute:light-dark(#4b5d67,#a4b6bf);--zone:light-dark(#eaf2f6,#142630);--line:light-dark(#cfdce3,#2a4250);--deep:light-dark(#1f4252,#0b151b);--gold:#d9a441;--co:var(--deep);--co2:light-dark(#1f4252,#d9a441)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+a{color:var(--co2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(34px,5vw,72px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:var(--deep);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap;font-size:14px}
+.strip a{color:#fff;text-decoration:none;font-weight:600}
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero .wrap{padding-top:clamp(18px,3vw,40px)}
+.hero h1{font-size:clamp(34px,5vw,54px);max-width:900px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:760px;color:#d6e3ea;margin:14px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{background:transparent;border:1px solid rgba(255,255,255,.3);padding:5px 11px;border-radius:999px;font-size:13.5px}
+.screen{position:relative;border-radius:12px 12px 0 0;overflow:hidden;background:#0b151b;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -10px 50px rgba(0,0,0,.3);aspect-ratio:16/9}
+.screen video{display:block;width:100%;height:100%;object-fit:cover}
+.under{background:var(--zone);border-bottom:1px solid var(--line)}
+.under .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-block:16px;font-size:14.5px;color:var(--mute)}
+.under b{color:var(--ink)}
+.btn{font:600 15px Inter,sans-serif;border:1.5px solid var(--gold);background:var(--gold);color:#1a1405;border-radius:8px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<div class="strip"><div class="wrap"><a href="https://cpnissam.github.io">← Nissam CP · Portfolio</a><span>NetSuite project · Sales tools</span></div></div>
+<header class="hero band">
+  <div class="wrap">
+    <h1>From a static saved search to an instant price-list tool</h1>
+    <p class="lead">Sales staff needed partner price lists by brand. The old saved search was slow to change and showed raw IDs. I rebuilt it as a NetSuite Suitelet: type to filter, pick a partner price level, choose categories, and send a clean Excel or PDF in seconds.</p>
+    <div class="chips"><span>SuiteScript 2.1 Suitelet</span><span>SuiteQL</span><span>JavaScript / HTML / CSS</span><span>Built with Claude AI</span><span>Read-only – changes no data</span></div>
+    <p style="margin:0 0 22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="demo.html">Try the live demo</a><a class="btn ghost" href="#how">How it works</a></p>
+    <div class="screen"><video src="price-list-demo.mp4" poster="poster.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="45-second screen recording of the price list tool"></video></div>
+  </div>
+</header>
+<div class="under"><div class="wrap"><span><b>45-second walkthrough</b> · no sound</span><span>All products, brands and prices shown are <b>sample data</b> – no company data is used.</span></div></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--card)}
+.panel.zone{background:var(--zone)}
+.panel ul{margin:8px 0 0;padding-left:20px}.panel li{margin:4px 0}
+.label{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:14px;color:var(--co2);margin-bottom:6px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>The problem and the fix</h2>
+  <div class="two">
+    <div class="panel">
+      <div class="label">Before – saved search</div>
+      <ul>
+        <li>Fixed to one brand; a new search for every request</li>
+        <li>Category, unit and image shown as internal IDs</li>
+        <li>Partner price was a fixed column – changing the discount meant editing the search</li>
+        <li>Discontinued items and spare parts mixed into the list</li>
+        <li>Export kept every column, so it had to be cleaned in Excel before sending</li>
+      </ul>
+    </div>
+    <div class="panel zone">
+      <div class="label">After – Suitelet</div>
+      <ul>
+        <li>Any brand, any partner price level, chosen in one click</li>
+        <li>Results filter instantly while typing</li>
+        <li>Pick categories, or remove single items, just for this list</li>
+        <li>Catalogue order: speakers first, spare parts always last, flagship models first</li>
+        <li>Excel and print/PDF contain exactly what is on screen</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.feat div{border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--card);padding:16px 18px;border-radius:0 0 12px 12px}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What it does</h2>
+  <div class="feat">
+    <div><h3>Type-ahead search</h3><p>SKU, name or barcode – the list shrinks with every letter, no page reloads.</p></div>
+    <div><h3>Partner price levels</h3><p>Choose 10% to 50% off; dealer prices appear beside retail, with or without VAT.</p></div>
+    <div><h3>Category picker</h3><p>Tick only the categories to share, or hide a whole group with one click.</p></div>
+    <div><h3>Remove from list</h3><p>Drop single items from this list only. Nothing in NetSuite is touched.</p></div>
+    <div><h3>Catalogue ordering</h3><p>12 product groups in brand-catalogue order, most expensive model first.</p></div>
+    <div><h3>Optional columns</h3><p>SKU, stock, images and incl. VAT appear only when ticked, so dealer lists stay clean.</p></div>
+    <div><h3>Discontinued filter</h3><p>Old models hidden by default, one tick to include them.</p></div>
+    <div><h3>Excel and PDF</h3><p>Download or print exactly what is on screen, with a header showing brand, level and date.</p></div>
+  </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin-top:8px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;background:var(--card)}
+.step b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;margin-bottom:4px}
+.step span{color:var(--mute);font-size:14.5px}
+.step i{font-style:normal;display:inline-block;background:var(--deep);color:#fff;border-radius:4px;font-size:12.5px;padding:1px 7px;margin-bottom:8px}
+.code{background:#0b151b;color:#d6e3ea;border-radius:10px;padding:16px 18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin-top:16px}
+.code .c{color:#d9a441}
+</style>
+<section class="band" id="how" style="background:var(--zone)"><div class="wrap">
+  <h2>How it works</h2>
+  <p style="max-width:760px;color:var(--mute);margin-top:0">One Suitelet serves the page and its data. The browser downloads the full price list once, then every filter runs locally – that is why typing feels instant even with thousands of items.</p>
+  <div class="flow">
+    <div class="step"><i>1 · Suitelet</i><b>Page opens</b><span>A SuiteScript 2.1 Suitelet returns the page inside the normal NetSuite form.</span></div>
+    <div class="step"><i>2 · SuiteQL</i><b>Data in one call</b><span>Items, retail prices, product images and good stock are read with SuiteQL and sent as compact JSON.</span></div>
+    <div class="step"><i>3 · Browser</i><b>Instant filters</b><span>Search, brand, categories and removals filter the list in memory. A price level loads its prices on demand.</span></div>
+    <div class="step"><i>4 · Output</i><b>Excel or PDF</b><span>The visible rows become a CSV for Excel, or a print layout with a clean header.</span></div>
+  </div>
+  <div class="code"><span class="c">// Partner prices for the chosen level, fetched only when the user changes the level</span><br>SELECT p.item, p.unitprice FROM pricing p<br>WHERE p.pricelevel = ? AND p.quantity = 1 AND p.currency = 1</div>
+</div></section>
+
+<style>
+.outs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,2.5vw,30px);align-items:start}
+@media(max-width:860px){.outs{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 26px rgba(14,27,34,.12)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>The output</h2>
+  <div class="outs">
+    <figure><img src="output-pdf.jpg" alt="Printed price list with brand, categories, partner price level and date in the header" loading="lazy"><figcaption>Print / PDF – three chosen categories at a 20% partner level, with SKU and stock.</figcaption></figure>
+    <div style="display:grid;gap:clamp(16px,2.5vw,30px)">
+      <figure><img src="output-excel.jpg" alt="The same list downloaded and opened in Excel" loading="lazy"><figcaption>Excel – the same rows and columns, ready to send.</figcaption></figure>
+      <figure><img src="screen-categories.jpg" alt="The tool with three categories selected and one item removed" loading="lazy"><figcaption>On screen – 3 of 11 categories chosen and one item removed, only for this list.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.foot{background:var(--zone);color:var(--ink);border-top:1px solid var(--line)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+.foot p{color:var(--mute);margin:8px 0 0}
+</style>
+<footer class="foot band"><div class="wrap">
+  <div>
+    <h2 style="margin-bottom:4px">My part, honestly</h2>
+    <p>I found the problem, designed the screens and the rules (catalogue order, discontinued filter, partner levels), tested it on live data and rolled it out. The code was written with Claude AI as my pair-programmer, which lets me deliver tools like this in hours instead of weeks.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start">
+    <a class="btn" href="demo.html">Try the live demo</a>
+    <a class="btn ghost" href="https://cpnissam.github.io">Back to portfolio</a>
+  </div>
+</div></footer>
+
+<script>
+{
+  const v = document.querySelector('video');
+  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+}
+</script>
+</body>
+</html>
