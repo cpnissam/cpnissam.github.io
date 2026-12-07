@@ -94,6 +94,11 @@ nav .links a:hover{opacity:1;background:rgba(255,255,255,.08)}
 .pj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
 .pj .area{font-size:13px;font-weight:600;color:var(--goldink);margin-bottom:6px}
 .pj p{color:var(--soft);font-size:15px;margin-top:8px}
+.pj.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;text-decoration:none;color:inherit;transition:border-color .2s}
+.pj.feat:hover{border-color:var(--gold)}
+.pj.feat img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.pj .more{display:inline-block;margin-top:12px;font-weight:600;color:var(--goldink)}
+@media(max-width:700px){.pj.feat{grid-template-columns:minmax(0,1fr)}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
 .step{border-top:2px solid var(--deep);padding-top:14px}
 .step b{font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--goldink)}
@@ -359,6 +364,7 @@ const exp=[
  ["ppl","Business & people","Requirement gathering, process design, user training, SOPs and build guides that others can follow."]
 ];
 const proj=[
+ ["Sales tools · featured","Instant price list Suitelet","Replaced a static saved search with a type-ahead price-list page: any brand, partner price levels, category picker, catalogue order and one-click Excel or PDF. Read-only, so it never changes data.","price-list-project/","price-list-project/poster.jpg"],
  ["Migration","Odoo to NetSuite","Moved about two years of data: opening balances, customers, vendors, items, open AR/AP and transactions. Cleaned it in Excel, imported by CSV and reconciled after go-live."],
  ["Compliance","UAE e-invoicing customer module","A no-login online form where customers submit TRN, trade licence and address with documents, an approve/reject page that updates the customer record, and one-click request emails."],
  ["Automation","AI-posted daily journals","Claude skills that read card machine, Stripe, Tabby, Tamara and fuel statements, match them to receipts and post settlement journals with the source file attached, flagging anything that does not match."],
@@ -386,7 +392,7 @@ $("lanes").innerHTML=lanes.map(l=>`<div class="lane"><div class="lname">${l[0]}<
 $("base").innerHTML=base.map(b=>`<span class="tag">${b}</span>`).join("");
 $("exp").innerHTML=exp.map(e=>`<div class="ex"><div class="ic"><svg viewBox="0 0 24 24">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join("");
 $("certs").innerHTML=certs.map((c,i)=>`<div class="cert"><button data-i="${i}" aria-label="View ${c[1]}"><img src="${src(c[0])}" alt="${c[1]} certificate" loading="lazy"></button><div class="meta"><div class="lvl">${c[2]} · ${c[3]}</div><h3>${c[1]}</h3><span>Certification no. ${c[4]}</span></div></div>`).join("");
-$("proj").innerHTML=proj.map(p=>`<div class="pj"><div class="area">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("");
+$("proj").innerHTML=proj.map(p=>p[3]?`<a class="pj feat" href="${p[3]}"><img src="${p[4]}" alt="" loading="lazy"><div><div class="area">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p><span class="more">Watch the demo and case study →</span></div></a>`:`<div class="pj"><div class="area">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("");
 $("steps").innerHTML=steps.map((s,i)=>`<div class="step"><b>Step ${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
 $("jobs").innerHTML=jobs.map(j=>`<div class="job"><div class="yr">${j[0]}</div><h3>${j[1]}</h3><div class="co">${j[2]}</div>${j[3].length?`<ul>${j[3].map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`).join("");
 const f=(l,v,o)=>`<div class="fl${o&&o.w?" w":""}"><label>${l}${o&&o.req?" <em>*</em>":""}</label><div>${v}</div></div>`;
