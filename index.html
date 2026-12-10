@@ -189,6 +189,23 @@ footer p{color:#c6d7de;margin-top:12px}
 @media(max-width:1000px){.flow{grid-template-columns:minmax(0,1fr)}.st:last-child::after{display:none}.exp,.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.hgrid,.split,footer .wrap{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:repeat(2,minmax(0,1fr))}.lname{grid-column:1/-1}.st::after{display:none}.base{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.edu{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .wrap{justify-content:space-between}}
 @media(max-width:600px){.exp,.certs,.proj,.steps{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
+
+/* demo pop-up */
+.demo-pop{position:fixed;right:20px;bottom:20px;z-index:20;width:330px;max-width:calc(100vw - 32px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;box-shadow:0 18px 40px rgba(10,25,35,.28);overflow:hidden;transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.demo-pop.on{transform:none;opacity:1}
+.demo-pop a.thumb{display:block;position:relative}
+.demo-pop img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.demo-pop .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(217,164,65,.7);animation:pulse 1.8s infinite}
+.demo-pop .play:after{content:"";margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
+.demo-pop .tx{padding:12px 14px 14px}
+.demo-pop .new{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--goldink);margin-bottom:4px}
+.demo-pop h4{margin:0 0 4px;font:800 16px/1.3 "Plus Jakarta Sans",sans-serif}
+.demo-pop p{margin:0 0 10px;font-size:13px;color:var(--soft)}
+.demo-pop .go{display:inline-block;background:var(--gold);color:#1b1305;font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;text-decoration:none}
+.demo-pop .x{z-index:2;position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:28px;cursor:pointer}
+@media(max-width:600px){.demo-pop{left:12px;right:12px;bottom:12px;width:auto}.demo-pop a.thumb{display:none}.demo-pop .x{background:var(--sky);color:var(--ink)}.demo-pop .tx{padding-right:40px}.demo-pop p{display:none}}
+@media(prefers-reduced-motion:reduce){.demo-pop{transition:none}.demo-pop .play{animation:none}}
 </style>
 </head>
 <body>
@@ -330,6 +347,11 @@ footer p{color:#c6d7de;margin-top:12px}
  <div class="cap" id="lbcap"></div>
  <div class="bar"><button class="btn" id="lbprev">Previous</button><button class="btn gold" id="lbclose">Close</button><button class="btn" id="lbnext">Next</button></div>
 </div>
+<aside class="demo-pop" id="demoPop" aria-label="New demo video">
+ <button class="x" id="demoX" aria-label="Close">&times;</button>
+ <a class="thumb" href="netsuite-custom-tools/"><img src="netsuite-custom-tools/thumbnail.jpg" alt="NetSuite custom tools demo"><span class="play"></span></a>
+ <div class="tx"><span class="new">New &middot; 90-second video</span><h4>See 6 NetSuite tools I built, in action</h4><p>Item search, price list, statements, quick quote and VAT report.</p><a class="go" href="netsuite-custom-tools/">Watch the demo &rarr;</a></div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -364,6 +386,7 @@ const exp=[
  ["ppl","Business & people","Requirement gathering, process design, user training, SOPs and build guides that others can follow."]
 ];
 const proj=[
+ ["Video · featured","6 NetSuite tools in 90 seconds","A short demo of the Suitelets I built: item search, instant price list, customer and vendor statements, quick quote and VAT report, shown with sample data.","netsuite-custom-tools/","netsuite-custom-tools/thumbnail.jpg"],
  ["Sales tools · featured","Instant price list Suitelet","Replaced a static saved search with a type-ahead price-list page: any brand, partner price levels, category picker, catalogue order and one-click Excel or PDF. Read-only, so it never changes data.","price-list-project/","price-list-project/poster.jpg"],
  ["Migration","Odoo to NetSuite","Moved about two years of data: opening balances, customers, vendors, items, open AR/AP and transactions. Cleaned it in Excel, imported by CSV and reconciled after go-live."],
  ["Compliance","UAE e-invoicing customer module","A no-login online form where customers submit TRN, trade licence and address with documents, an approve/reject page that updates the customer record, and one-click request emails."],
@@ -448,6 +471,11 @@ const t=$("toast");let tm;
 const say=m=>{t.textContent=m;t.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("show"),1800)};
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>say("Copied "+b.dataset.copy)).catch(()=>say("Select the text to copy it"))}));
 }
+</script>
+<script>
+(function(){var p=document.getElementById("demoPop"),k="demoPopClosed",c=false;try{c=sessionStorage.getItem(k)==="1"}catch(e){}
+if(!c)setTimeout(function(){p.classList.add("on")},1500);
+document.getElementById("demoX").addEventListener("click",function(){p.classList.remove("on");try{sessionStorage.setItem(k,"1")}catch(e){}});})();
 </script>
 </body>
 </html>
